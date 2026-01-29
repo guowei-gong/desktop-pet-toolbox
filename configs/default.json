@@ -1,0 +1,15 @@
+{
+  "window": {
+    "width": 128,
+    "height": 160,
+    "scale": 3
+  },
+  "pet": {
+    "sprite_size": 32,
+    "animation_fps": 8
+  },
+  "api": {
+    "base_url": "http://localhost:8080/api/v1",
+    "timeout_seconds": 30
+  }
+}
