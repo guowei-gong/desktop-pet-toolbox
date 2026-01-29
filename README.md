@@ -2,6 +2,11 @@
 
 一个 Windows 桌面宠物应用，为游戏策划提供便捷的工具访问入口。
 
+## 预览视频
+> 素材使用 Google Gemini 生成
+
+https://github.com/user-attachments/assets/de55a478-0970-40ac-b0db-f274e5a04442
+
 ## 功能
 
 - 透明窗口桌宠，可拖拽移动
