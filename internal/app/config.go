@@ -36,13 +36,13 @@ type APIConfig struct {
 func DefaultConfig() *Config {
 	return &Config{
 		Window: WindowConfig{
-			Width:  128,
-			Height: 160,
-			Scale:  3,
+			Width:  100,
+			Height: 200,
+			Scale:  2,
 		},
 		Pet: PetConfig{
-			SpriteSize:   32,
-			AnimationFPS: 8,
+			SpriteSize:   40, // 最大宽度（逻辑像素），高度按比例
+			AnimationFPS: 5,  // 降低帧率，动画更慢
 		},
 		API: APIConfig{
 			BaseURL:        "http://localhost:8080/api/v1",

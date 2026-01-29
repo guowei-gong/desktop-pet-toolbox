@@ -33,9 +33,9 @@ type Toolbar struct {
 func NewToolbar() *Toolbar {
 	t := &Toolbar{
 		x:      8,
-		y:      56,
+		y:      112, // 桌宠下方 (8 + 96 + 8)
 		width:  112,
-		height: 96,
+		height: 80,
 	}
 	t.createBackground()
 	return t

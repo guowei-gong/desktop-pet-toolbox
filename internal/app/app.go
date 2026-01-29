@@ -57,6 +57,10 @@ func New(cfg *Config) (*App, error) {
 
 	// 初始化桌宠
 	app.pet = pet.New(cfg.Pet.SpriteSize, cfg.Pet.AnimationFPS)
+	// 居中显示
+	petW, _ := app.pet.DisplaySize()
+	petX := (cfg.Window.Width - petW) / 2
+	app.pet.SetPosition(petX, 4)
 
 	// 初始化工具栏
 	app.toolbar = ui.NewToolbar()

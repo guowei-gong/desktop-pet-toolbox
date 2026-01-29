@@ -1,31 +1,35 @@
 package pet
 
 import (
-	"image/color"
-
 	"github.com/hajimehoshi/ebiten/v2"
 )
 
 // Pet 桌宠实体
 type Pet struct {
-	x, y       int // 在窗口中的位置
-	size       int // 精灵尺寸
-	state      State
-	animation  *Animation
-	stateTimer int // 状态计时器
+	x, y         int     // 在窗口中的位置
+	scale        float64 // 缩放比例
+	state        State
+	animation    *Animation
+	stateTimer   int // 状态计时器
 }
 
 // New 创建桌宠实例
-func New(size int, fps int) *Pet {
+func New(maxWidth int, fps int) *Pet {
 	p := &Pet{
-		x:     48, // 居中显示
-		y:     16,
-		size:  size,
+		x:     0,
+		y:     0,
+		scale: 1.0,
 		state: StateIdle,
 	}
 
 	// 创建动画
-	p.animation = NewAnimation(size, fps)
+	p.animation = NewAnimation(32, fps) // 默认值，会被实际尺寸覆盖
+
+	// 根据最大宽度计算缩放比例
+	frameW := p.animation.FrameWidth()
+	if frameW > 0 && frameW > maxWidth {
+		p.scale = float64(maxWidth) / float64(frameW)
+	}
 
 	return p
 }
@@ -47,10 +51,10 @@ func (p *Pet) Update() {
 
 // Draw 绘制桌宠
 func (p *Pet) Draw(screen *ebiten.Image) {
-	// 获取当前帧
 	frame := p.animation.CurrentFrame(p.state)
 
 	op := &ebiten.DrawImageOptions{}
+	op.GeoM.Scale(p.scale, p.scale)
 	op.GeoM.Translate(float64(p.x), float64(p.y))
 
 	screen.DrawImage(frame, op)
@@ -58,8 +62,22 @@ func (p *Pet) Draw(screen *ebiten.Image) {
 
 // Contains 检查坐标是否在桌宠范围内
 func (p *Pet) Contains(x, y int) bool {
-	return x >= p.x && x < p.x+p.size &&
-		y >= p.y && y < p.y+p.size
+	w, h := p.DisplaySize()
+	return x >= p.x && x < p.x+w &&
+		y >= p.y && y < p.y+h
+}
+
+// DisplaySize 获取显示尺寸（宽, 高）
+func (p *Pet) DisplaySize() (int, int) {
+	w := int(float64(p.animation.FrameWidth()) * p.scale)
+	h := int(float64(p.animation.FrameHeight()) * p.scale)
+	return w, h
+}
+
+// SetPosition 设置位置
+func (p *Pet) SetPosition(x, y int) {
+	p.x = x
+	p.y = y
 }
 
 // SetState 设置状态
@@ -84,19 +102,3 @@ func (p *Pet) OnHover() {
 	}
 }
 
-// createPlaceholderSprite 创建占位精灵（简单彩色方块）
-func createPlaceholderSprite(size int, c color.Color) *ebiten.Image {
-	img := ebiten.NewImage(size, size)
-	img.Fill(c)
-
-	// 添加简单边框
-	borderColor := color.RGBA{60, 40, 30, 255} // 深棕色边框
-	for i := 0; i < size; i++ {
-		img.Set(i, 0, borderColor)
-		img.Set(i, size-1, borderColor)
-		img.Set(0, i, borderColor)
-		img.Set(size-1, i, borderColor)
-	}
-
-	return img
-}
